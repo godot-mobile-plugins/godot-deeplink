@@ -6,10 +6,18 @@
 #import "deeplink_logger.h"
 #import "deeplink_plugin.h"
 #import "gdp_converter.h"
+
+// Godot 4.8 renamed GDTApplicationDelegate to GDTAppDelegate (godotengine/godot#109975)
+#if __has_include("godot_app_delegate_apple_embedded.h")
+#import "godot_app_delegate_apple_embedded.h"
+#define GODOT_APP_DELEGATE GDTAppDelegate
+#else
 #import "godot_app_delegate.h"
+#define GODOT_APP_DELEGATE GDTApplicationDelegate
+#endif
 
 struct DeeplinkServiceInitializer {
-	DeeplinkServiceInitializer() { [GDTApplicationDelegate addService:[DeeplinkService shared]]; }
+	DeeplinkServiceInitializer() { [GODOT_APP_DELEGATE addService:[DeeplinkService shared]]; }
 };
 static DeeplinkServiceInitializer initializer;
 
