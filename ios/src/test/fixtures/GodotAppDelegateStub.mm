@@ -33,7 +33,9 @@
 @end
 
 @implementation GDTAppDelegate
-+ (void)addService:(id)service { (void)service; }
++ (void)addService:(id)service {
+	(void)service;
+}
 @end
 
 // Godot 4.8 renamed GDTApplicationDelegate to GDTAppDelegate
@@ -42,5 +44,7 @@
 @end
 
 @implementation GDTApplicationDelegate
-+ (void)addService:(id)service { (void)service; }
++ (void)addService:(id)service {
+	(void)service;
+}
 @end

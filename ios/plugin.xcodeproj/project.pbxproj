@@ -128,7 +128,7 @@
 			path = model;
 			sourceTree = "<group>";
 		};
-		07C98E092F3348BA002D3480 /* src */ = {
+		077F161B2FE7A01F00FFFBA5 /* main */ = {
 			isa = PBXGroup;
 			children = (
 				0771448B2F34AE6B0039DDEB /* model */,
@@ -144,13 +144,21 @@
 				077144952F34AE6B0039DDEB /* gdp_converter.h */,
 				077144962F34AE6B0039DDEB /* gdp_converter.mm */,
 			);
+			path = main;
+			sourceTree = "<group>";
+		};
+		07C98E092F3348BA002D3480 /* src */ = {
+			isa = PBXGroup;
+			children = (
+				077F161B2FE7A01F00FFFBA5 /* main */,
+				073E18702F835E0400D42B57 /* test */,
+			);
 			path = src;
 			sourceTree = "<group>";
 		};
 		90CAAA8B24E71FF10013969F = {
 			isa = PBXGroup;
 			children = (
-				073E18702F835E0400D42B57 /* test */,
 				07C98E092F3348BA002D3480 /* src */,
 				90CAAA9524E71FF10013969F /* Products */,
 				90CAAAA824E72A8A0013969F /* Frameworks */,
@@ -314,8 +322,8 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(CONFIGURATION_TEMP_DIR)/deeplink_plugin.build/DerivedSources",
-					"$(SRCROOT)/test/fixtures",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/test/fixtures",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -380,10 +388,11 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-undefined",
-					"dynamic_lookup",
+					dynamic_lookup,
+					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.deeplink-unit-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
@@ -414,8 +423,8 @@
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
 					"$(CONFIGURATION_TEMP_DIR)/deeplink_plugin.build/DerivedSources",
-					"$(SRCROOT)/test/fixtures",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/test/fixtures",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -471,10 +480,11 @@
 				OTHER_LDFLAGS = (
 					"$(inherited)",
 					"-undefined",
-					"dynamic_lookup",
+					dynamic_lookup,
+					"-Wl,-dead_strip",
 					"$(GODOT_DIR)/bin/libgodot.ios.template_debug.$(CURRENT_ARCH).simulator.a",
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.plugin-template-unit-tests";
+				PRODUCT_BUNDLE_IDENTIFIER = "org.godotengine.plugin.deeplink-unit-tests";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				STRING_CATALOG_GENERATE_SYMBOLS = NO;
 				SWIFT_APPROACHABLE_CONCURRENCY = YES;
@@ -610,7 +620,7 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -676,7 +686,7 @@
 				PRODUCT_MODULE_NAME = deeplink_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/deeplink_plugin-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/deeplink_plugin-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "deeplink_plugin-Swift.h";
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.9;
@@ -693,7 +703,7 @@
 				GODOT_DIR = "$(SRCROOT)/godot";
 				HEADER_SEARCH_PATHS = (
 					"$(inherited)",
-					"$(SRCROOT)/src",
+					"$(SRCROOT)/src/main",
 				);
 				IPHONEOS_DEPLOYMENT_TARGET = 15.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -750,7 +760,7 @@
 				PRODUCT_MODULE_NAME = deeplink_plugin;
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SKIP_INSTALL = YES;
-				SWIFT_OBJC_BRIDGING_HEADER = "src/deeplink_plugin-Bridging-Header.h";
+				SWIFT_OBJC_BRIDGING_HEADER = "src/main/deeplink_plugin-Bridging-Header.h";
 				SWIFT_OBJC_INTERFACE_HEADER_NAME = "deeplink_plugin-Swift.h";
 				SWIFT_VERSION = 5.9;
 				TARGETED_DEVICE_FAMILY = "1,2";
