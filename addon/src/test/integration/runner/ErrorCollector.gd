@@ -41,6 +41,14 @@ func take_errors() -> PackedStringArray:
 	_mutex.lock()
 	var __errors: PackedStringArray = _errors
 	_errors = []
-	_warnings = []
 	_mutex.unlock()
 	return __errors
+
+
+## Returns and clears all warnings collected since the last call.
+func take_warnings() -> PackedStringArray:
+	_mutex.lock()
+	var __warnings: PackedStringArray = _warnings
+	_warnings = []
+	_mutex.unlock()
+	return __warnings
