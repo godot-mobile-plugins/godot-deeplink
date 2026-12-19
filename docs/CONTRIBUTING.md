@@ -1060,7 +1060,7 @@ Godot's import log is saved to `addon/build/integration-test/import.log`.
 - **Test results XML:** `addon/build/test-results/integrationTest/TEST-<suite>.xml` (standard JUnit format)
 - **Console:** one `PASS`/`FAIL` line per test, followed by the TEST RESULTS table
 
-Errors that a test triggers on purpose (for example, the missing native singleton) are printed by Godot as `ERROR:` lines with a backtrace. They are expected when the test passes.
+Errors and warnings that a test triggers on purpose (for example, a method called while the native plugin is missing) are printed by Godot as `ERROR:` or `WARNING:` lines with a backtrace. They are expected when the test passes.
 
 #### Layout
 
@@ -1090,14 +1090,16 @@ func test_node_can_be_added_to_tree() -> void:
 	var __node: Deeplink = Deeplink.new()
 	tree.root.add_child(__node)
 	await wait_frames()
-	expect_error("singleton not found")  # Expected: no native plugin on desktop
+	expect_warning("singleton not found")  # Expected: no native plugin on desktop
 	assert_true(__node.is_inside_tree())
 	__node.free()
 ```
 
-Available helpers: `assert_true`, `assert_false`, `assert_eq`, `assert_not_null`, `expect_error(substring, count = 1)`, `wait_frames(count = 1)` and the `tree` (`SceneTree`) property.
+Available helpers: `assert_true`, `assert_false`, `assert_eq`, `assert_not_null`, `expect_error(substring, count = 1)`, `expect_warning(substring, count = 1)`, `wait_frames(count = 1)` and the `tree` (`SceneTree`) property.
 
-Every engine error logged during a test (including `push_error` and script errors) fails the test unless the test consumes it with `expect_error()`. Errors logged while a suite script is loading are reported as a failed `_load_suite` test case.
+Every engine error logged during a test (including `push_error` and script errors) fails the test unless the test consumes it with `expect_error()`. Warnings (`push_warning`) don't fail a test; use `expect_warning()` to check that one was logged. Errors logged while a suite script is loading are reported as a failed `_load_suite` test case.
+
+The tests run on a Godot editor build, like a project run from the editor. There the plugin node reports the missing mobile singleton as a warning; inside the editor it reports nothing, and exported builds report it as an error.
 
 ---
 
