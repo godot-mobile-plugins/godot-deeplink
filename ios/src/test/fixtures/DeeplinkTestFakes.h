@@ -35,12 +35,11 @@
 
 @interface FakeURLContext : NSObject
 
-@property (nonatomic, strong, readwrite) NSURL *URL;
+@property(nonatomic, strong, readwrite) NSURL *URL;
 
 - (instancetype)initWithURL:(NSURL *)url NS_DESIGNATED_INITIALIZER;
 
 @end
-
 
 // ---------------------------------------------------------------------------
 // FakeConnectionOptions
@@ -58,14 +57,12 @@
 
 @interface FakeConnectionOptions : NSObject
 
-@property (nonatomic, strong, readonly) NSSet *URLContexts;
-@property (nonatomic, strong, readonly) NSSet *userActivities;
+@property(nonatomic, strong, readonly) NSSet *URLContexts;
+@property(nonatomic, strong, readonly) NSSet *userActivities;
 
-+ (instancetype)optionsWithURLContexts:(NSSet *)ctxSet
-                        userActivities:(NSSet *)activities;
++ (instancetype)optionsWithURLContexts:(NSSet *)ctxSet userActivities:(NSSet *)activities;
 
-- (instancetype)initWithURLContexts:(NSSet *)ctxSet
-                     userActivities:(NSSet *)activities NS_DESIGNATED_INITIALIZER;
+- (instancetype)initWithURLContexts:(NSSet *)ctxSet userActivities:(NSSet *)activities NS_DESIGNATED_INITIALIZER;
 
 @end
 

@@ -4,11 +4,11 @@
 
 #import <XCTest/XCTest.h>
 
-#import "deeplink_service.h"
-#import "deeplink_plugin.h"
-#import "deeplink_url.h"
-#import "DeeplinkTestFixtures.h"
 #import "DeeplinkTestFakes.h"
+#import "DeeplinkTestFixtures.h"
+#import "deeplink_plugin.h"
+#import "deeplink_service.h"
+#import "deeplink_url.h"
 
 // ---------------------------------------------------------------------------
 // DeeplinkServiceTests
@@ -37,268 +37,254 @@
 // ---------------------------------------------------------------------------
 
 @interface DeeplinkServiceTests : XCTestCase {
-    DeeplinkService *_service;
+	DeeplinkService *_service;
 }
 @end
 
 @implementation DeeplinkServiceTests
 
 - (void)setUp {
-    [super setUp];
-    _service = [DeeplinkService shared];
-    DeeplinkPlugin::receivedUrl = nil;
+	[super setUp];
+	_service = [DeeplinkService shared];
+	DeeplinkPlugin::receivedUrl = nil;
 }
 
 - (void)tearDown {
-    DeeplinkPlugin::receivedUrl = nil;
-    [super tearDown];
+	DeeplinkPlugin::receivedUrl = nil;
+	[super tearDown];
 }
 
 // -- Helpers ------------------------------------------------------------------
 
 - (NSDictionary *)launchOptionsWithURL:(NSURL *)url {
-    return @{UIApplicationLaunchOptionsURLKey: url};
+	return @{ UIApplicationLaunchOptionsURLKey : url };
 }
 
 - (NSDictionary *)launchOptionsWithUniversalLinkActivity:(NSUserActivity *)activity {
-    return @{
-        UIApplicationLaunchOptionsUserActivityDictionaryKey: @{
-            @"UIApplicationLaunchOptionsUserActivityKey": activity
-        }
-    };
+	return @{
+		UIApplicationLaunchOptionsUserActivityDictionaryKey :
+				@{ @"UIApplicationLaunchOptionsUserActivityKey" : activity }
+	};
 }
 
 /// Returns an NSSet<UIOpenURLContext *> containing one FakeURLContext for url.
-- (NSSet<UIOpenURLContext *> *)urlContextsWithURL:(NSURL *)url
-    API_AVAILABLE(ios(13.0)) {
-    FakeURLContext *ctx = [[FakeURLContext alloc] initWithURL:url];
-    return [NSSet setWithObject:(UIOpenURLContext *)ctx];
+- (NSSet<UIOpenURLContext *> *)urlContextsWithURL:(NSURL *)url API_AVAILABLE(ios(13.0)) {
+	FakeURLContext *ctx = [[FakeURLContext alloc] initWithURL:url];
+	return [NSSet setWithObject:(UIOpenURLContext *)ctx];
 }
 
 /// Returns a FakeConnectionOptions carrying a single custom-scheme URL context.
-- (FakeConnectionOptions *)connectionOptionsWithCustomSchemeURL:(NSURL *)url
-    API_AVAILABLE(ios(13.0)) {
-    NSSet *ctxSet = [self urlContextsWithURL:url];
-    return [FakeConnectionOptions optionsWithURLContexts:ctxSet
-                                         userActivities:[NSSet set]];
+- (FakeConnectionOptions *)connectionOptionsWithCustomSchemeURL:(NSURL *)url API_AVAILABLE(ios(13.0)) {
+	NSSet *ctxSet = [self urlContextsWithURL:url];
+	return [FakeConnectionOptions optionsWithURLContexts:ctxSet userActivities:[NSSet set]];
 }
 
 /// Returns a FakeConnectionOptions carrying a Universal Link user-activity.
-- (FakeConnectionOptions *)connectionOptionsWithActivity:(NSUserActivity *)activity
-    API_AVAILABLE(ios(13.0)) {
-    return [FakeConnectionOptions optionsWithURLContexts:[NSSet set]
-                                         userActivities:[NSSet setWithObject:activity]];
+- (FakeConnectionOptions *)connectionOptionsWithActivity:(NSUserActivity *)activity API_AVAILABLE(ios(13.0)) {
+	return [FakeConnectionOptions optionsWithURLContexts:[NSSet set] userActivities:[NSSet setWithObject:activity]];
 }
 
 /// Returns a FakeConnectionOptions with no contexts and no activities.
 - (FakeConnectionOptions *)emptyConnectionOptions API_AVAILABLE(ios(13.0)) {
-    return [FakeConnectionOptions optionsWithURLContexts:[NSSet set]
-                                         userActivities:[NSSet set]];
+	return [FakeConnectionOptions optionsWithURLContexts:[NSSet set] userActivities:[NSSet set]];
 }
 
 // -- AppDelegate: openURL (active/background, custom scheme) ------------------
 
 - (void)test_openURL_setsReceivedUrlScheme {
-    [_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
+	[_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
 }
 
 - (void)test_openURL_setsReceivedUrlHost {
-    [_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"open");
+	[_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"open");
 }
 
 - (void)test_openURL_setsReceivedUrlPath {
-    [_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.path, @"/product/42");
+	[_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.path, @"/product/42");
 }
 
 - (void)test_openURL_setsReceivedUrlQuery {
-    [_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.query, @"ref=banner&utm_source=email");
+	[_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.query, @"ref=banner&utm_source=email");
 }
 
 - (void)test_openURL_universalLinkScheme_setsSchemeHttps {
-    [_service application:nil openURL:[DeeplinkTestFixtures universalLinkURL] options:@{}];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
+	[_service application:nil openURL:[DeeplinkTestFixtures universalLinkURL] options:@{}];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
 }
 
 - (void)test_openURL_returnsYES {
-    BOOL result = [_service application:nil
-                                openURL:[DeeplinkTestFixtures customSchemeURL]
-                                options:@{}];
-    XCTAssertTrue(result);
+	BOOL result = [_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
+	XCTAssertTrue(result);
 }
 
 // -- AppDelegate: continueUserActivity (active/background, Universal Link) ----
 
 - (void)test_continueUserActivity_browsingWeb_setsReceivedUrl {
-    [_service application:nil
-     continueUserActivity:[DeeplinkTestFixtures browsingWebActivity]
-       restorationHandler:^(NSArray *_) {}];
+	[_service application:nil
+			continueUserActivity:[DeeplinkTestFixtures browsingWebActivity]
+			  restorationHandler:^(NSArray *_){
+			  }];
 
-    XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"example.com");
+	XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"example.com");
 }
 
 - (void)test_continueUserActivity_nonBrowsingType_doesNotSetReceivedUrl {
-    [_service application:nil
-     continueUserActivity:[DeeplinkTestFixtures nonBrowsingActivity]
-       restorationHandler:^(NSArray *_) {}];
+	[_service application:nil
+			continueUserActivity:[DeeplinkTestFixtures nonBrowsingActivity]
+			  restorationHandler:^(NSArray *_){
+			  }];
 
-    XCTAssertNil(DeeplinkPlugin::receivedUrl,
-                 @"Non-browsing activities must not populate receivedUrl");
+	XCTAssertNil(DeeplinkPlugin::receivedUrl, @"Non-browsing activities must not populate receivedUrl");
 }
 
 - (void)test_continueUserActivity_returnsYES {
-    BOOL result = [_service application:nil
-                   continueUserActivity:[DeeplinkTestFixtures browsingWebActivity]
-                     restorationHandler:^(NSArray *_) {}];
-    XCTAssertTrue(result);
+	BOOL result = [_service application:nil
+				   continueUserActivity:[DeeplinkTestFixtures browsingWebActivity]
+					 restorationHandler:^(NSArray *_){
+					 }];
+	XCTAssertTrue(result);
 }
 
 // -- AppDelegate: didFinishLaunchingWithOptions (cold start, custom scheme) ---
 
 - (void)test_didFinishLaunching_withURLKey_setsReceivedUrlScheme {
-    NSDictionary *opts = [self launchOptionsWithURL:[DeeplinkTestFixtures customSchemeURL]];
-    [_service application:nil didFinishLaunchingWithOptions:opts];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
+	NSDictionary *opts = [self launchOptionsWithURL:[DeeplinkTestFixtures customSchemeURL]];
+	[_service application:nil didFinishLaunchingWithOptions:opts];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
 }
 
 - (void)test_didFinishLaunching_withURLKey_setsReceivedUrlPath {
-    NSDictionary *opts = [self launchOptionsWithURL:[DeeplinkTestFixtures customSchemeURL]];
-    [_service application:nil didFinishLaunchingWithOptions:opts];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.path, @"/product/42");
+	NSDictionary *opts = [self launchOptionsWithURL:[DeeplinkTestFixtures customSchemeURL]];
+	[_service application:nil didFinishLaunchingWithOptions:opts];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.path, @"/product/42");
 }
 
 - (void)test_didFinishLaunching_withUniversalLinkActivity_setsReceivedUrl {
-    NSUserActivity *activity = [DeeplinkTestFixtures browsingWebActivity];
-    NSDictionary *opts = [self launchOptionsWithUniversalLinkActivity:activity];
-    [_service application:nil didFinishLaunchingWithOptions:opts];
+	NSUserActivity *activity = [DeeplinkTestFixtures browsingWebActivity];
+	NSDictionary *opts = [self launchOptionsWithUniversalLinkActivity:activity];
+	[_service application:nil didFinishLaunchingWithOptions:opts];
 
-    XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
+	XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
 }
 
 - (void)test_didFinishLaunching_withNilOptions_doesNotSetReceivedUrl {
-    [_service application:nil didFinishLaunchingWithOptions:nil];
-    XCTAssertNil(DeeplinkPlugin::receivedUrl);
+	[_service application:nil didFinishLaunchingWithOptions:nil];
+	XCTAssertNil(DeeplinkPlugin::receivedUrl);
 }
 
 - (void)test_didFinishLaunching_withEmptyOptions_doesNotSetReceivedUrl {
-    [_service application:nil didFinishLaunchingWithOptions:@{}];
-    XCTAssertNil(DeeplinkPlugin::receivedUrl);
+	[_service application:nil didFinishLaunchingWithOptions:@{}];
+	XCTAssertNil(DeeplinkPlugin::receivedUrl);
 }
 
 - (void)test_didFinishLaunching_returnsYES {
-    NSDictionary *opts = [self launchOptionsWithURL:[DeeplinkTestFixtures customSchemeURL]];
-    BOOL result = [_service application:nil didFinishLaunchingWithOptions:opts];
-    XCTAssertTrue(result);
+	NSDictionary *opts = [self launchOptionsWithURL:[DeeplinkTestFixtures customSchemeURL]];
+	BOOL result = [_service application:nil didFinishLaunchingWithOptions:opts];
+	XCTAssertTrue(result);
 }
 
 // -- SceneDelegate: willConnectToSession (cold start, custom scheme) ----------
 
 - (void)test_sceneWillConnect_customSchemeURL_setsReceivedUrlScheme API_AVAILABLE(ios(13.0)) {
-    FakeConnectionOptions *opts =
-        [self connectionOptionsWithCustomSchemeURL:[DeeplinkTestFixtures customSchemeURL]];
+	FakeConnectionOptions *opts = [self connectionOptionsWithCustomSchemeURL:[DeeplinkTestFixtures customSchemeURL]];
 
-    [_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
+	[_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
 
-    XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
+	XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
 }
 
 - (void)test_sceneWillConnect_customSchemeURL_setsReceivedUrlPath API_AVAILABLE(ios(13.0)) {
-    FakeConnectionOptions *opts =
-        [self connectionOptionsWithCustomSchemeURL:[DeeplinkTestFixtures customSchemeURL]];
+	FakeConnectionOptions *opts = [self connectionOptionsWithCustomSchemeURL:[DeeplinkTestFixtures customSchemeURL]];
 
-    [_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
+	[_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
 
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.path, @"/product/42");
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.path, @"/product/42");
 }
 
 - (void)test_sceneWillConnect_universalLink_setsReceivedUrlHost API_AVAILABLE(ios(13.0)) {
-    FakeConnectionOptions *opts =
-        [self connectionOptionsWithActivity:[DeeplinkTestFixtures browsingWebActivity]];
+	FakeConnectionOptions *opts = [self connectionOptionsWithActivity:[DeeplinkTestFixtures browsingWebActivity]];
 
-    [_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
+	[_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
 
-    XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"example.com");
+	XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"example.com");
 }
 
 - (void)test_sceneWillConnect_nonBrowsingActivity_doesNotSetReceivedUrl API_AVAILABLE(ios(13.0)) {
-    FakeConnectionOptions *opts =
-        [self connectionOptionsWithActivity:[DeeplinkTestFixtures nonBrowsingActivity]];
+	FakeConnectionOptions *opts = [self connectionOptionsWithActivity:[DeeplinkTestFixtures nonBrowsingActivity]];
 
-    [_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
+	[_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)opts];
 
-    XCTAssertNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertNil(DeeplinkPlugin::receivedUrl);
 }
 
 - (void)test_sceneWillConnect_emptyOptions_doesNotSetReceivedUrl API_AVAILABLE(ios(13.0)) {
-    [_service scene:nil
-    willConnectToSession:nil
-                options:(UISceneConnectionOptions *)[self emptyConnectionOptions]];
+	[_service scene:nil willConnectToSession:nil options:(UISceneConnectionOptions *)[self emptyConnectionOptions]];
 
-    XCTAssertNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertNil(DeeplinkPlugin::receivedUrl);
 }
 
 // -- SceneDelegate: openURLContexts (active/background, custom scheme) --------
 
 - (void)test_sceneOpenURLContexts_setsReceivedUrlScheme API_AVAILABLE(ios(13.0)) {
-    NSSet *ctxSet = [self urlContextsWithURL:[DeeplinkTestFixtures customSchemeURL]];
-    [_service scene:nil openURLContexts:ctxSet];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
+	NSSet *ctxSet = [self urlContextsWithURL:[DeeplinkTestFixtures customSchemeURL]];
+	[_service scene:nil openURLContexts:ctxSet];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"myapp");
 }
 
 - (void)test_sceneOpenURLContexts_setsReceivedUrlQuery API_AVAILABLE(ios(13.0)) {
-    NSSet *ctxSet = [self urlContextsWithURL:[DeeplinkTestFixtures customSchemeURL]];
-    [_service scene:nil openURLContexts:ctxSet];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.query, @"ref=banner&utm_source=email");
+	NSSet *ctxSet = [self urlContextsWithURL:[DeeplinkTestFixtures customSchemeURL]];
+	[_service scene:nil openURLContexts:ctxSet];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.query, @"ref=banner&utm_source=email");
 }
 
 - (void)test_sceneOpenURLContexts_emptySet_doesNotSetReceivedUrl API_AVAILABLE(ios(13.0)) {
-    [_service scene:nil openURLContexts:[NSSet set]];
-    XCTAssertNil(DeeplinkPlugin::receivedUrl);
+	[_service scene:nil openURLContexts:[NSSet set]];
+	XCTAssertNil(DeeplinkPlugin::receivedUrl);
 }
 
 - (void)test_sceneOpenURLContexts_universalLink_setsSchemeHttps API_AVAILABLE(ios(13.0)) {
-    NSSet *ctxSet = [self urlContextsWithURL:[DeeplinkTestFixtures universalLinkURL]];
-    [_service scene:nil openURLContexts:ctxSet];
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
+	NSSet *ctxSet = [self urlContextsWithURL:[DeeplinkTestFixtures universalLinkURL]];
+	[_service scene:nil openURLContexts:ctxSet];
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https");
 }
 
 // -- SceneDelegate: continueUserActivity (active/background, Universal Link) --
 
 - (void)test_sceneContinueActivity_browsingWeb_setsReceivedUrl API_AVAILABLE(ios(13.0)) {
-    [_service scene:nil continueUserActivity:[DeeplinkTestFixtures browsingWebActivity]];
-    XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"example.com");
+	[_service scene:nil continueUserActivity:[DeeplinkTestFixtures browsingWebActivity]];
+	XCTAssertNotNil(DeeplinkPlugin::receivedUrl);
+	XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.host, @"example.com");
 }
 
 - (void)test_sceneContinueActivity_nonBrowsing_doesNotSetReceivedUrl API_AVAILABLE(ios(13.0)) {
-    [_service scene:nil continueUserActivity:[DeeplinkTestFixtures nonBrowsingActivity]];
-    XCTAssertNil(DeeplinkPlugin::receivedUrl);
+	[_service scene:nil continueUserActivity:[DeeplinkTestFixtures nonBrowsingActivity]];
+	XCTAssertNil(DeeplinkPlugin::receivedUrl);
 }
 
 // -- processURL – nil guard ----------------------------------------------------
 
 - (void)test_openURL_nilURL_doesNotSetReceivedUrl {
-    [_service application:nil openURL:nil options:@{}];
-    XCTAssertNil(DeeplinkPlugin::receivedUrl,
-                 @"A nil URL must not overwrite receivedUrl");
+	[_service application:nil openURL:nil options:@{}];
+	XCTAssertNil(DeeplinkPlugin::receivedUrl, @"A nil URL must not overwrite receivedUrl");
 }
 
 // -- URL replacement across consecutive calls ----------------------------------
 
 - (void)test_consecutiveCalls_latestURLWins {
-    [_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
-    [_service application:nil openURL:[DeeplinkTestFixtures universalLinkURL] options:@{}];
+	[_service application:nil openURL:[DeeplinkTestFixtures customSchemeURL] options:@{}];
+	[_service application:nil openURL:[DeeplinkTestFixtures universalLinkURL] options:@{}];
 
-    XCTAssertEqualObjects(DeeplinkPlugin::receivedUrl.scheme, @"https",
-                          @"The second openURL call must overwrite the first");
+	XCTAssertEqualObjects(
+			DeeplinkPlugin::receivedUrl.scheme, @"https", @"The second openURL call must overwrite the first");
 }
 
 @end
