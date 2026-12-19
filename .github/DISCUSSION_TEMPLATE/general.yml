@@ -11,10 +11,12 @@ body:
           required: true
         - label: I have starred the repository
           required: true
+        - label: I have considered donating to [this project](https://github.com/sponsors/cengiz-pz)
+          required: true
   - type: dropdown
     id: category
     attributes:
-      label: 📂 Catetory
+      label: 📂 Category
       description: Select at least one category
       options:
         - ❔ Question
