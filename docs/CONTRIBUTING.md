@@ -1555,7 +1555,7 @@ Several workflows reference local composite actions under `.github/actions/` rat
 ./script/install.sh -t /path/to/your/project -z /path/to/DeeplinkPlugin-*.zip
 
 # Example
-./script/install.sh -t ~/MyGame -z release/DeeplinkPlugin-Multi-v6.0.zip
+./script/install.sh -t ~/MyGame -z release/DeeplinkPlugin-Multi-v6.1.zip
 ```
 
 ---
