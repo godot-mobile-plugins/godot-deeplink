@@ -1,5 +1,5 @@
 //
-// © 2024-present https://github.com/cengiz-pz
+// © 2024-present Godot Mobile Plugins (https://github.com/godot-mobile-plugins)
 //
 
 pluginManagement {
@@ -35,6 +35,10 @@ gradle.extra["libDir"] = localProperties.getProperty("lib.dir")
 
 gradle.extra["godotDir"] = localProperties.getProperty("godot.dir")
     ?: "$rootDir/../ios/godot"
+
+// Cache directory for the Godot editor used by the headless integration tests
+gradle.extra["godotEditorDir"] = localProperties.getProperty("godot.editor.dir")
+    ?: "$rootDir/../addon/godot-editor"
 
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
