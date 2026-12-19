@@ -3,7 +3,7 @@
 //
 // GodotAppDelegateStub.mm
 //
-// Provides a concrete ObjC class for GDTApplicationDelegate so the test
+// Provides a concrete ObjC class for GDTAppDelegate so the test
 // bundle loads successfully.
 //
 // Background
@@ -12,7 +12,7 @@
 //
 //   struct DeeplinkServiceInitializer {
 //       DeeplinkServiceInitializer() {
-//           [GDTApplicationDelegate addService:[DeeplinkService shared]];
+//           [GDTAppDelegate addService:[DeeplinkService shared]];
 //       }
 //   };
 //   static DeeplinkServiceInitializer initializer;
@@ -28,6 +28,15 @@
 
 #import <Foundation/Foundation.h>
 
+@interface GDTAppDelegate : NSObject
++ (void)addService:(id)service;
+@end
+
+@implementation GDTAppDelegate
++ (void)addService:(id)service { (void)service; }
+@end
+
+// Godot 4.8 renamed GDTApplicationDelegate to GDTAppDelegate
 @interface GDTApplicationDelegate : NSObject
 + (void)addService:(id)service;
 @end
