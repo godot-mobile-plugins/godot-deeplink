@@ -281,10 +281,94 @@ tasks {
         outputs.dir("$outputDir/addons/GMPShared")
     }
 
+    // -- GMP Menu ---------------------------------------------------------------
+    //
+    // downloadGmpMenu -> fetches GmpMenu-v<gmpMenuVersion>.zip from the gmp-menu
+    //                    GitHub release into gmpMenuDir (cached; skipped when present)
+    // installGmpMenu  -> extracts it into <outputDir>/addons/GMPShared/menu/ so that it
+    //                    is bundled with the addon, including its gmp.json catalog
+
+    val gmpMenuVersion = buildConfig.gmpMenuVersion
+    val gmpMenuArchive =
+        file("${gradle.extra["gmpMenuDir"]}/GmpMenu-v${gmpMenuVersion ?: "none"}.zip")
+    // Path of the menu files inside the release zip (see gmp-menu's release.sh)
+    val gmpMenuArchivePrefix = "res/addons/GMPShared/menu/"
+    val gmpMenuOutputDir = "$outputDir/addons/GMPShared/menu"
+
+    register<de.undercouch.gradle.tasks.download.Download>("downloadGmpMenu") {
+        description = "Downloads the GMP Menu release configured by gmpMenuVersion in config/build.properties"
+        group = "setup"
+
+        onlyIf("gmpMenuVersion is set") { gmpMenuVersion != null }
+        onlyIf("GMP Menu archive is not already cached") {
+            if (gmpMenuArchive.exists()) {
+                logger.lifecycle(
+                    "GMP Menu v{} already present at {}. Skipping download.",
+                    gmpMenuVersion,
+                    gmpMenuArchive,
+                )
+                return@onlyIf false
+            }
+            true
+        }
+
+        inputs.property("gmpMenuVersion", gmpMenuVersion ?: "")
+
+        src(
+            "https://github.com/godot-mobile-plugins/gmp-menu/releases/download/" +
+                "v$gmpMenuVersion/GmpMenu-v$gmpMenuVersion.zip",
+        )
+        dest(gmpMenuArchive)
+        overwrite(false)
+        tempAndMove(true)
+    }
+
+    register("installGmpMenu") {
+        description = "Extracts the downloaded GMP Menu release into the GMPShared output directory"
+        group = "generate"
+        dependsOn("downloadGmpMenu")
+        mustRunAfter("generateSharedGDScript")
+
+        val fsOps = objects.newInstance<Injected>().fsOps
+        val menuDir = file(gmpMenuOutputDir)
+
+        inputs.property("gmpMenuVersion", gmpMenuVersion ?: "")
+        if (gmpMenuVersion != null) inputs.file(gmpMenuArchive)
+        outputs.dir(menuDir)
+
+        doLast {
+            if (gmpMenuVersion == null) {
+                // Remove any menu left in the output by an earlier build
+                fsOps.delete { delete(menuDir) }
+                logger.lifecycle("gmpMenuVersion is not set in config/build.properties. No GMP Menu bundled.")
+                return@doLast
+            }
+
+            fsOps.sync {
+                from(zipTree(gmpMenuArchive)) {
+                    include("$gmpMenuArchivePrefix**")
+                    eachFile { path = path.removePrefix(gmpMenuArchivePrefix) }
+                }
+                includeEmptyDirs = false
+                into(menuDir)
+            }
+
+            listOf("plugin.cfg", "GmpMenu.gd", "gmp.json").forEach { name ->
+                if (!menuDir.resolve(name).exists()) {
+                    throw GradleException(
+                        "GMP Menu archive $gmpMenuArchive does not contain $gmpMenuArchivePrefix$name. " +
+                            "Delete the archive to download it again, or check gmpMenuVersion.",
+                    )
+                }
+            }
+            println("GMP Menu v$gmpMenuVersion installed to $gmpMenuOutputDir")
+        }
+    }
+
     register<Copy>("generateGDScript") {
         description = "Copies the GDScript templates and plugin config to the output directory and replaces tokens"
         group = "generate"
-        dependsOn("generateSharedGDScript")
+        dependsOn("generateSharedGDScript", "installGmpMenu")
         finalizedBy("copyAssets")
 
         from(addonSrcDir)
@@ -466,7 +550,7 @@ tasks {
     register<Sync>("prepareIntegrationTestProject") {
         description = "Assembles the headless Godot project used by the integration tests"
         group = "verification"
-        dependsOn("copyAssets", "generateGDScript", "generateSharedGDScript")
+        dependsOn("copyAssets", "generateGDScript", "generateSharedGDScript", "installGmpMenu")
 
         from(integrationTestSrcDir)
         from("$outputDir/addons") { into("addons") }

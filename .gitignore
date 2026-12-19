@@ -53,6 +53,7 @@ ios/godot/
 
 # Godot editor downloaded for headless integration tests
 addon/godot-editor/
+addon/gmp-menu/
 
 # Xcode
 xcuserdata/

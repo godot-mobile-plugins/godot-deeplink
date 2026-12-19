@@ -9,6 +9,7 @@ const ADDON_DIR: String = "res://addons/DeeplinkPlugin"
 const SHARED_DIR: String = "res://addons/GMPShared"
 const PLUGIN_NAME: String = "DeeplinkPlugin"
 const TOKEN_PATTERN: String = "@[A-Za-z]+@"
+const GMP_MENU_DIR: String = "res://addons/GMPShared/menu"
 
 
 func test_plugin_cfg_points_to_editor_plugin_script() -> void:
@@ -60,6 +61,23 @@ func test_shared_scripts_load_without_errors() -> void:
 	for __file in _list_files(SHARED_DIR):
 		if __file.get_extension() == "gd":
 			assert_not_null(load(__file), "%s must load" % __file)
+
+
+func test_gmp_menu_is_bundled() -> void:
+	for __file in ["plugin.cfg", "GmpMenu.gd", "gmp.json"]:
+		assert_true(FileAccess.file_exists(GMP_MENU_DIR.path_join(__file)), "GMP Menu must include %s" % __file)
+
+	var __config: ConfigFile = ConfigFile.new()
+	assert_eq(__config.load(GMP_MENU_DIR.path_join("plugin.cfg")), OK, "GMP Menu plugin.cfg must be readable")
+	assert_eq(__config.get_value("plugin", "script", ""), "GmpMenu.gd")
+
+
+func test_gmp_menu_catalog_is_valid() -> void:
+	var __catalog: Variant = JSON.parse_string(FileAccess.get_file_as_string(GMP_MENU_DIR.path_join("gmp.json")))
+	assert_true(__catalog is Dictionary, "gmp.json must contain a JSON object")
+	if __catalog is Dictionary:
+		assert_true(__catalog.has("version"), "gmp.json must have a version")
+		assert_true(__catalog.size() > 1, "gmp.json must list at least one plugin")
 
 
 func _list_files(a_dir: String) -> PackedStringArray:

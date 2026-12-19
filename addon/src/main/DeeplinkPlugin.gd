@@ -13,6 +13,7 @@ const IOS_EMBEDDED_FRAMEWORKS: Array = [ @iosEmbeddedFrameworks@ ]
 const IOS_LINKER_FLAGS: Array = [ @iosLinkerFlags@ ]
 const IOS_BUNDLE_FILES: Array = [ @iosBundleFiles@ ]
 const SPM_DEPENDENCIES: Array = [ @spmDependencies@ ]
+const GMP_MENU_PLUGIN_CFG: String = "res://addons/GMPShared/menu/plugin.cfg"
 
 var android_export_plugin: AndroidExportPlugin
 var ios_export_plugin: IosExportPlugin
@@ -23,6 +24,12 @@ func _enter_tree() -> void:
 	add_export_plugin(android_export_plugin)
 	ios_export_plugin = IosExportPlugin.new()
 	add_export_plugin(ios_export_plugin)
+
+
+func _enable_plugin() -> void:
+	# Enable the bundled GMP Menu together with this plugin
+	if FileAccess.file_exists(GMP_MENU_PLUGIN_CFG) and not EditorInterface.is_plugin_enabled(GMP_MENU_PLUGIN_CFG):
+		EditorInterface.set_plugin_enabled(GMP_MENU_PLUGIN_CFG, true)
 
 
 func _exit_tree() -> void:

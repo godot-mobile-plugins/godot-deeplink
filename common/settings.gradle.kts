@@ -40,6 +40,10 @@ gradle.extra["godotDir"] = localProperties.getProperty("godot.dir")
 gradle.extra["godotEditorDir"] = localProperties.getProperty("godot.editor.dir")
     ?: "$rootDir/../addon/godot-editor"
 
+// Cache directory for the GMP Menu release archives bundled into the addon
+gradle.extra["gmpMenuDir"] = localProperties.getProperty("gmp.menu.dir")
+    ?: "$rootDir/../addon/gmp-menu"
+
 dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {

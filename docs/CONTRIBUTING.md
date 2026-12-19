@@ -365,6 +365,9 @@ root.gradle.another=another.gradle.kts
 
 # Run the headless Godot integration tests (default: false when absent)
 integrationTests.enabled=true
+
+# GMP Menu release bundled into addons/GMPShared/menu/ (empty: no menu)
+gmpMenuVersion=1.0
 ```
 
 Per-module extra properties and scripts are configured in each module's own `*-build.properties` file (see [Build Customization](#-build-customization) below).
@@ -374,6 +377,13 @@ Per-module extra properties and scripts are configured in each module's own `*-b
 - `pluginVersion` - Semantic version for releases
 - `godotVersion` - Must match your target Godot version
 - `godotReleaseType` - Determines which Godot binary to download
+- `gmpMenuVersion` - [GMP Menu](https://github.com/godot-mobile-plugins/gmp-menu) release bundled with the addon (see [GMP Menu](#gmp-menu))
+
+#### GMP Menu
+
+Every plugin ships the GMP Menu editor plugin in `addons/GMPShared/menu/`. It is not part of this repository: the `downloadGmpMenu` task downloads `GmpMenu-v<gmpMenuVersion>.zip` from the [gmp-menu releases](https://github.com/godot-mobile-plugins/gmp-menu/releases), and `installGmpMenu` extracts it into the addon output whenever the GDScript is generated. The release includes `gmp.json`, the plugin catalog the menu shows when the Godot editor is offline.
+
+To update the menu, change `gmpMenuVersion` in `common/config/build.properties`. Downloaded archives are cached in `addon/gmp-menu/`; delete an archive to download it again. When the plugin is enabled in the editor, it also enables the GMP Menu.
 
 ### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="20"> Build Customization
 
@@ -470,6 +480,15 @@ godot.editor.dir=/path/to/your/shared/godot-editor
 ```
 
 The editor is stored in a `<version>-<releaseType>/<platform>/` subdirectory, so different Godot versions can be cached side by side.
+
+#### GMP Menu Directory (optional)
+
+The GMP Menu release archives are cached in `addon/gmp-menu/`. To share them across plugin projects, set `gmp.menu.dir` in `local.properties`:
+
+```properties
+# Cache the GMP Menu release archives outside the project
+gmp.menu.dir=/path/to/your/shared/gmp-menu
+```
 
 **Note:** The Godot headers directory must contain a `GODOT_VERSION` file whose content matches the `godotVersion` property in `common/config/godot.properties`. The `downloadGodotHeaders` Gradle task creates this file automatically when it downloads the headers. If the directory already exists but contains a different version, the build will fail with a clear error message - run `./script/build_ios.sh -gG` to remove the old directory and re-download the correct version.
 
@@ -1031,7 +1050,7 @@ cd common
 | Step | Gradle Task | Description |
 |------|-------------|-------------|
 | 1 | `downloadGodotEditor` | Downloads `Godot_v<version>-<releaseType>_<platform>.zip` from `godotengine/godot-builds` releases and extracts it. Skipped when the matching version is already cached. |
-| 2 | `prepareIntegrationTestProject` | Generates the addon GDScript (`generateGDScript`, `generateSharedGDScript`, `copyAssets`) and assembles a Godot project in `addon/build/integration-test/project/` from `addon/src/test/integration/` plus the generated `addons/` folders. The demo project is not used. |
+| 2 | `prepareIntegrationTestProject` | Generates the addon GDScript (`generateGDScript`, `generateSharedGDScript`, `installGmpMenu`, `copyAssets`) and assembles a Godot project in `addon/build/integration-test/project/` from `addon/src/test/integration/` plus the generated `addons/` folders. The demo project is not used. |
 | 3 | `runIntegrationTests` | Runs `godot --headless --import` so global classes are registered, then runs `res://runner/IntegrationTestRunner.gd`. The runner writes one JUnit XML file per suite; the task prints them with the shared TEST RESULTS table and fails the build if any test failed or Godot exited with an error. |
 
 Godot's import log is saved to `addon/build/integration-test/import.log`.
