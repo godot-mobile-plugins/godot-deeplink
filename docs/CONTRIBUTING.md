@@ -367,7 +367,7 @@ root.gradle.another=another.gradle.kts
 integrationTests.enabled=true
 
 # GMP Menu release bundled into addons/GMPShared/menu/ (empty: no menu)
-gmpMenuVersion=1.0
+gmpMenuVersion=2.0
 ```
 
 Per-module extra properties and scripts are configured in each module's own `*-build.properties` file (see [Build Customization](#-build-customization) below).
@@ -1195,7 +1195,7 @@ This creates:
 - [ ] Build release archives
 - [ ] Create GitHub release
 - [ ] Upload archives to release & publish
-- [ ] Close GitHub milestone
+- [ ] Close GitHub milestone (creates a draft release with the archives and `gmp-release.json`)
 - [ ] Post GitHub announcement
 - [ ] Update Asset Library listing
 - [ ] Update Asset Store listing

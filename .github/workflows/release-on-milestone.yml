@@ -102,6 +102,30 @@ jobs:
           echo "  iOS     : ${IOS_ZIP}"
           echo "  Multi   : ${MULTI_ZIP}"
 
+      # -- GMP Menu release info -----------------------------------------------
+      # Read by the GMP Menu catalog (https://github.com/godot-mobile-plugins/gmp-menu)
+      # to list the release with the Godot version and platforms it supports
+      - name: Write gmp-release.json
+        id: release_info
+        env:
+          PLUGIN_VERSION: ${{ steps.plugin_config.outputs['plugin.pluginVersion'] }}
+          MIN_GODOT: ${{ steps.plugin_config.outputs['godot.godotVersion'] }}
+          ANDROID_ZIP: ${{ steps.archives.outputs.android_zip }}
+          IOS_ZIP: ${{ steps.archives.outputs.ios_zip }}
+          MULTI_ZIP: ${{ steps.archives.outputs.multi_zip }}
+        run: |-
+          RELEASE_INFO="release/gmp-release.json"
+          jq -n \
+            --arg version "$PLUGIN_VERSION" \
+            --arg min_godot "$MIN_GODOT" \
+            --argjson ios "$([ -f "$IOS_ZIP" ] && echo true || echo false)" \
+            --argjson android "$([ -f "$ANDROID_ZIP" ] && echo true || echo false)" \
+            --argjson multi "$([ -f "$MULTI_ZIP" ] && echo true || echo false)" \
+            '{version: $version, min_godot: $min_godot, ios: $ios, android: $android, multi: $multi}' \
+            > "$RELEASE_INFO"
+          echo "release_info=${RELEASE_INFO}" >> "$GITHUB_OUTPUT"
+          cat "$RELEASE_INFO"
+
       # -- Draft release --------------------------------------------------------
       - name: Create draft release
         env:
@@ -127,4 +151,5 @@ jobs:
           -  _has been tested against and supports Godot version ${GV}._" \
             "${{ steps.archives.outputs.android_zip }}" \
             "${{ steps.archives.outputs.ios_zip }}" \
-            "${{ steps.archives.outputs.multi_zip }}"
+            "${{ steps.archives.outputs.multi_zip }}" \
+            "${{ steps.release_info.outputs.release_info }}"
