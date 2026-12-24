@@ -58,21 +58,63 @@ Try the **demo app** located in the `demo` directory.
 <a name="installation"></a>
 
 ## <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="20"> Installation
+_Before installing this plugin, make sure to uninstall any previous versions of the same plugin._
 
-**Uninstall previous versions** before installing.
-If using both Android & iOS, ensure **same addon interface version**.
+_If installing both Android and iOS versions of the plugin in the same project, then make sure that both versions use the same addon interface version._
 
-**Options:**
-1. **AssetLib**
-	- Search for `Deeplink`
-	- Click `Download` --> `Install`
-	- Install to project root, `Ignore asset root` checked
-	- Enable via **Project --> Project Settings --> Plugins**
-	- Ignore file conflict warnings when installing both versions
-2. **Manual**
-	- Download release from GitHub
-	- Unzip to project root
-	- Enable via **Plugins** tab
+There are 4 ways to install the `Deeplink` plugin into your project:
+- Through the GMP Menu (recommended)
+- Manually by downloading archives from GitHub
+- Through the Godot Asset Store, in Godot 4.7 and later
+- Through the Godot Editor's AssetLib, in Godot 4.6 and earlier
+
+### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="18"> Installing via GMP Menu (recommended)
+GMP Menu lists the versions of the plugin with the Godot versions they support, and installs the one you select.
+
+Steps:
+- install [GMP Menu](https://github.com/godot-mobile-plugins/gmp-menu) if it isn't in your project yet: download its archive from [GitHub](https://github.com/godot-mobile-plugins/gmp-menu/releases) or the [Godot Asset Store](https://store.godotengine.org/asset/cengiz/gmp-menu), and copy the contents of its `res` folder into your project's root directory
+- enable `GMP Menu` via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor, if not enabled
+- select `Deeplink Plugin` from `Godot Editor`'s `GMP` menu
+- select desired plugin version and archive type (`Android`, `iOS` or `Multi`)
+- click `Download` button
+- once the download has completed, click `Install` button
+- enable `Deeplink` via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
+
+### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="18"> Installing manually
+Steps:
+- download the Android, iOS or Multi (both platforms) archive of the release from [GitHub](https://github.com/godot-mobile-plugins/godot-deeplink/releases)
+- unzip the release archive
+- copy the contents of its `res` folder (`addons`, and `ios` in iOS and Multi archives) to your Godot project's root directory, merging them with any existing folders. Older archives have no `res` folder: copy their contents as they are.
+- enable the plugin via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
+
+### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="18"> Installing via Godot Asset Store
+For Godot 4.7 and later.
+
+Steps:
+- search for `Deeplink` in the `Asset Store` tab of the Godot Editor and select the plugin
+- select the Android, iOS or Multi version of the release, then click `Download` button
+- on the installation dialog...
+	- keep `Change Install Folder` setting pointing to your project's root directory
+	- keep `Ignore asset root` checkbox checked
+	- click `Install` button
+- enable the plugin via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
+
+You can also download the archive from the plugin's [Asset Store page](https://store.godotengine.org/asset/cengiz/deeplink-plugin) and install it manually.
+
+### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="18"> Installing via AssetLib
+For Godot 4.6 and earlier. AssetLib has v5.3 of the plugin, which supports Godot 4.6: [Android](https://godotengine.org/asset-library/asset/2534), [iOS](https://godotengine.org/asset-library/asset/3191). For other Godot versions, install the plugin via GMP Menu or manually.
+
+Steps:
+- search for `Deeplink` in the `AssetLib` tab of the Godot Editor and select the Android or iOS version of the plugin
+- click `Download` button
+- on the installation dialog...
+	- keep `Change Install Folder` setting pointing to your project's root directory
+	- keep `Ignore asset root` checkbox checked
+	- click `Install` button
+- enable the plugin via the `Plugins` tab of `Project->Project Settings...` menu, in the Godot Editor
+
+### <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="18"> Installing both Android and iOS versions of the plugin in the same project
+The `Multi` archive contains both versions. If you install the Android and iOS versions one after the other via the Asset Store or AssetLib, the installer may display a warning that states "_[x number of]_ files conflict with your project and won't be installed." You can ignore this warning since both versions use the same addon code.
 
 <a name="usage"></a>
 
@@ -304,7 +346,7 @@ In addition to adding and enabling the plugin, **platform-level configuration** 
 
 | ✦ | Plugin | Android | iOS | Latest Release | Downloads | Stars |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| <img src="https://raw.githubusercontent.com/godot-sdk-integrations/godot-admob/main/addon/src/main/icon.png" width="20"> | [Admob](https://github.com/godot-sdk-integrations/godot-admob) | ✅ | ✅ | <a href="https://github.com/godot-sdk-integrations/godot-admob/releases"><img src="https://img.shields.io/github/release-date/godot-sdk-integrations/godot-admob?label=%20" /><img src="https://img.shields.io/github/v/release/godot-sdk-integrations/godot-admob?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-sdk-integrations/godot-admob/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-sdk-integrations/godot-admob/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-sdk-integrations/godot-admob/stargazers"><img src="https://img.shields.io/github/stars/godot-sdk-integrations/godot-admob?style=plastic&label=%20" /></a> |
+| <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-admob/main/addon/src/main/icon.png" width="20"> | [Admob](https://github.com/godot-mobile-plugins/godot-admob) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-admob/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-admob?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-admob?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-admob/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-admob/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-admob/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-admob?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-connection-state/main/addon/src/main/icon.png" width="20"> | [Connection State](https://github.com/godot-mobile-plugins/godot-connection-state) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-connection-state/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-connection-state?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-connection-state?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-connection-state/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-connection-state/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-connection-state/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-connection-state?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-deeplink/main/addon/src/main/icon.png" width="20"> | [Deeplink](https://github.com/godot-mobile-plugins/godot-deeplink) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-deeplink/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-deeplink?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-deeplink?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-deeplink/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-deeplink/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-deeplink/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-deeplink?style=plastic&label=%20" /></a> |
 | <img src="https://raw.githubusercontent.com/godot-mobile-plugins/godot-firebase/main/addon/src/main/icon.png" width="20"> | [Firebase](https://github.com/godot-mobile-plugins/godot-firebase) | ✅ | ✅ | <a href="https://github.com/godot-mobile-plugins/godot-firebase/releases"><img src="https://img.shields.io/github/release-date/godot-mobile-plugins/godot-firebase?label=%20" /><img src="https://img.shields.io/github/v/release/godot-mobile-plugins/godot-firebase?label=%20" hspace="4" /></a> | <a href="#"><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-firebase/latest/total?label=latest" /><img src="https://img.shields.io/github/downloads/godot-mobile-plugins/godot-firebase/total?label=total" hspace="4" /></a> | <a href="https://github.com/godot-mobile-plugins/godot-firebase/stargazers"><img src="https://img.shields.io/github/stars/godot-mobile-plugins/godot-firebase?style=plastic&label=%20" /></a> |
